@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and balance information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "balance": { "type": "number", "description": "Available cash for trading" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "hasCompletedTour": { "type": "boolean" },
+        "theme": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "colors": {
+              "type": "object",
+              "properties": {
+                "primary": { "type": "string" },
+                "secondary": { "type": "string" },
+                "background": { "type": "string" },
+                "surface": { "type": "string" },
+                "text": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "required": ["uid", "email", "balance"]
+    },
+    "Holding": {
+      "title": "Holding",
+      "description": "A stock holding in a user's portfolio",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "quantity": { "type": "number" },
+        "averagePrice": { "type": "number" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["symbol", "quantity", "averagePrice"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A buy or sell transaction record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "type": { "type": "string", "enum": ["BUY", "SELL"] },
+        "quantity": { "type": "number" },
+        "price": { "type": "number" },
+        "total": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "type", "quantity", "price", "total", "timestamp"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "A stock in a user's watchlist",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["symbol", "name", "addedAt"]
+    },
+    "InvestmentGoal": {
+      "title": "InvestmentGoal",
+      "description": "A financial goal set by the user",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "targetAmount", "currentAmount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "/users/{userId}/portfolio/{symbol}": {
+      "schema": "Holding",
+      "description": "User stock holdings"
+    },
+    "/users/{userId}/watchlist/{symbol}": {
+      "schema": "WatchlistItem",
+      "description": "User watchlist items"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": "InvestmentGoal",
+      "description": "User investment goals"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Global transaction history"
+    }
+  }
+}
